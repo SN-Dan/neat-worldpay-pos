@@ -4,42 +4,45 @@
         <field name="model">pos.payment.method</field>
         <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='use_payment_terminal']" position="after">
-                <field name="neat_worldpay_terminal_device_code" invisible="use_payment_terminal != 'neatworldpay'"
-                                readonly="use_payment_terminal == 'neatworldpay'"/>
-                <field name="neat_worldpay_terminal_master_pwd_mock" password="True"
-                       invisible="use_payment_terminal != 'neatworldpay'">
-                </field>
-                <field name="neat_worldpay_terminal_manager_group_selection" invisible="use_payment_terminal != 'neatworldpay'"
-                                required="use_payment_terminal == 'neatworldpay'"/>
-                <field name="neat_worldpay_device_type" invisible="use_payment_terminal != 'neatworldpay'"
-                                required="use_payment_terminal == 'neatworldpay'"/>
-                <field name="neat_worldpay_is_mobile" invisible="use_payment_terminal != 'neatworldpay'"/>
-                <field name="neat_worldpay_self_signed_certificates" invisible="use_payment_terminal != 'neatworldpay'"/>
-                <field name="neat_worldpay_is_desktop_mode" invisible="use_payment_terminal != 'neatworldpay'"/>
-<div class="alert alert-success" role="alert" colspan="2"
-                     invisible="use_payment_terminal != 'neatworldpay' or neat_worldpay_desktop_api_key">
-                    Don't have an Activation Code yet?<br/>
-                    
-                    <a href="https://api.sns-software.com/license-request?provider=worldpay" target="_blank" rel="noopener noreferrer">
-                        Get a free activation code
-                    </a>
-                </div>
-                <field name="neat_worldpay_desktop_api_key" password="True"
-                       invisible="use_payment_terminal != 'neatworldpay'"
-                       required="use_payment_terminal == 'neatworldpay'"/>
-                <field name="neat_worldpay_is_local_ws_server" invisible="use_payment_terminal != 'neatworldpay'" readonly="neat_worldpay_is_desktop_mode != True" />
-                <field name="neat_worldpay_ws_url" invisible="use_payment_terminal != 'neatworldpay'" readonly="neat_worldpay_is_local_ws_server != True or neat_worldpay_is_desktop_mode != True"/>
-                <field name="neat_worldpay_is_terminal_printer_communication_allowed" invisible="use_payment_terminal != 'neatworldpay'" readonly="neat_worldpay_is_desktop_mode != True"/>
-                <div class="alert alert-success" role="alert" colspan="2"
-                     invisible="use_payment_terminal != 'neatworldpay'">
-                    <b>By using this module you agree to our </b>
-                    
-                    <a href="https://api.sns-software.com/terms?provider=worldpay" target="_blank" rel="noopener noreferrer">
-                        terms and conditions
-                    </a>
-                </div>
-                    </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook invisible="payment_provider != 'neatworldpay'">
+                    <page name="settings" string="Worldpay">
+                        <group>
+                            <field name="neat_worldpay_terminal_device_code" invisible="payment_provider != 'neatworldpay'"
+                                    readonly="payment_provider == 'neatworldpay'"/>
+                            <field name="neat_worldpay_terminal_master_pwd_mock" password="True"
+                                   invisible="payment_provider != 'neatworldpay'"/>
+                            <field name="neat_worldpay_terminal_manager_group_selection" invisible="payment_provider != 'neatworldpay'"
+                                    required="payment_provider == 'neatworldpay'"/>
+                            <field name="neat_worldpay_device_type" invisible="payment_provider != 'neatworldpay'"
+                                    required="payment_provider == 'neatworldpay'"/>
+                            <field name="neat_worldpay_is_mobile" invisible="payment_provider != 'neatworldpay'"/>
+                            <field name="neat_worldpay_self_signed_certificates" invisible="payment_provider != 'neatworldpay'"/>
+                            <field name="neat_worldpay_is_desktop_mode" invisible="payment_provider != 'neatworldpay'"/>
+                            <div class="alert alert-success" role="alert" colspan="2"
+                                 invisible="payment_provider != 'neatworldpay' or neat_worldpay_desktop_api_key">
+                                Don't have an Activation Code yet?<br/>
+                                <a href="https://api.sns-software.com/license-request?provider=worldpay" target="_blank" rel="noopener noreferrer">
+                                    Get a free activation code
+                                </a>
+                            </div>
+                            <field name="neat_worldpay_desktop_api_key" password="True"
+                                   invisible="payment_provider != 'neatworldpay'"
+                                   required="payment_provider == 'neatworldpay'"/>
+                            <field name="neat_worldpay_is_local_ws_server" invisible="payment_provider != 'neatworldpay'" readonly="neat_worldpay_is_desktop_mode != True" />
+                            <field name="neat_worldpay_ws_url" invisible="payment_provider != 'neatworldpay'" readonly="neat_worldpay_is_local_ws_server != True or neat_worldpay_is_desktop_mode != True"/>
+                            <field name="neat_worldpay_is_terminal_printer_communication_allowed" invisible="payment_provider != 'neatworldpay'" readonly="neat_worldpay_is_desktop_mode != True"/>
+                            <div class="alert alert-success" role="alert" colspan="2"
+                                 invisible="payment_provider != 'neatworldpay'">
+                                <b>By using this module you agree to our </b>
+                                <a href="https://api.sns-software.com/terms?provider=worldpay" target="_blank" rel="noopener noreferrer">
+                                    terms and conditions
+                                </a>
+                            </div>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
         </field>
     </record>
 </odoo>

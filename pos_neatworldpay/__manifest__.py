@@ -14,7 +14,7 @@
     'author': 'SNS Software LTD',
     'maintainer': 'SNS Software LTD',
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/pos_payment_method_views.xml',
     ],
     'external_dependencies': {

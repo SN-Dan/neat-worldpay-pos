@@ -22,8 +22,8 @@ _logger = logging.getLogger(__name__)
 class PosPaymentMethod(models.Model):
     _inherit = 'pos.payment.method'
 
-    def _get_payment_terminal_selection(self):
-        return super(PosPaymentMethod, self)._get_payment_terminal_selection() + [('neatworldpay', 'NEAT Worldpay Terminal')]
+    def _get_terminal_provider_selection(self):
+        return super()._get_terminal_provider_selection() + [('neatworldpay', 'NEAT Worldpay Terminal')]
 
     @api.depends('neat_worldpay_terminal_master_pwd')
     def _compute_neat_worldpay_terminal_device_code(self):
@@ -84,7 +84,7 @@ class PosPaymentMethod(models.Model):
             values_list = [values_list]
         
         for values in values_list:
-            if values.get('use_payment_terminal') == 'neatworldpay':
+            if values.get('payment_provider') == 'neatworldpay':
                 if values.get('neat_worldpay_terminal_master_pwd_mock') is False or values.get('neat_worldpay_terminal_master_pwd_mock') == '' or len(
                     values.get('neat_worldpay_terminal_master_pwd_mock', '')) < 4 or len(
                     values.get('neat_worldpay_terminal_master_pwd_mock', '')) > 8:
@@ -144,10 +144,10 @@ class PosPaymentMethod(models.Model):
             _logger.error("Failed to validate activation code: %s", exc)
         raise ValidationError(_("Invalid activation code."))
 
-    @api.constrains('use_payment_terminal', 'neat_worldpay_desktop_api_key')
+    @api.constrains('payment_provider', 'neat_worldpay_desktop_api_key')
     def _check_neat_worldpay_desktop_api_key(self):
         for rec in self:
-            if rec.use_payment_terminal == 'neatworldpay' and not rec.neat_worldpay_desktop_api_key:
+            if rec.payment_provider == 'neatworldpay' and not rec.neat_worldpay_desktop_api_key:
                 raise ValidationError(_("Please enter an Activation Code."))
 
     def generate_password_uuid(self):
