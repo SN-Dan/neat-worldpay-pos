@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_neat_worldpay_payment_request_user,access.neat.worldpay.payment.request.user,neat.worldpay.payment.request,base.group_user,cru,
+access_neat_worldpay_payment_request_manager,access.neat.worldpay.payment.request.manager,neat.worldpay.payment.request,base.group_erp_manager,crud,
+access_neat.worldpay.security,access.neat.worldpay.security,neat.worldpay.security,base.group_erp_manager,crud,
